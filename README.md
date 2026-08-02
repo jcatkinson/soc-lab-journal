@@ -55,8 +55,6 @@ Demonstrating comfortable, transparent, and effective use of AI as an operationa
 
 ## 🎓 Certifications & Verified Certificates
 
-## 🎓 Certifications & Verified Certificates
-
 * **Google Cybersecurity Professional Certificate** *(In Progress)*
   - [x] **Course 1: Foundations of Cybersecurity** — [Verify Certificate](https://coursera.org/share/ef99076c4cac00cd517d69621a8443a2)
   - [x] **Course 2: Play It Safe: Manage Security Risks** — [Verify Certificate](https://coursera.org/share/355ee77a1eab1780f5b80e45c0debc3d)
