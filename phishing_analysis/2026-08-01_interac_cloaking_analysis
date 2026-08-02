@@ -1,0 +1,110 @@
+**Evidence**
+![[20260801_phishingattempt_interac1.jpg]]
+
+![[20260801_phishingattempt_interac2.jpg]]
+
+# Threat Analysis: Interac e-Transfer Credential Harvesting
+
+## 1. Incident Overview
+* **Discovery Date:** 2026-08-01
+* **Vector:** Email (Gmail Spam Catch)
+* **Subject Line:** `INTERAC e-Transfer: Notice of pending deposit (1,975.75 CAD)`
+* **Primary Objective:** Credential harvesting / Banking account takeover (ATO)
+
+---
+
+## 2. Technical Indicators (IoCs)
+
+| Artifact Category | Value / Detail | Notes |
+| :--- | :--- | :--- |
+| **Sender Header** | `info@--` | Invalid domain formatting; failed SPF/DKIM alignment |
+| **Claimed Amount** | `$1,975.75 CAD` | Lure incentive |
+| **Urgency Mechanism**| `24 Hours Remaining` | Artificial pressure tactic |
+| **CTA Target Link** | `[DEPOSIT FUNDS NOW]` | Defanged: `hxxps://[redacted-phish-domain]` |
+| **Lure Branding** | "CANADIAN PAY", "DIRECT DEPOSIT PORTAL" | Unofficial terms mimicking financial authority |
+
+---
+
+## 3. Threat Mechanism & Vectors
+1. **Initial Access Attempt:** Delivery via spoofed email bypassing standard checks but flagged by Gmail spam engine due to bad domain reputation.
+2. **Social Engineering Tactics:**
+   * **Financial Incentive:** Lures target with high-value transfer ($1,975.75).
+   * **Fear of Loss:** Imposes a 24-hour expiration window to drive fast, uncritical execution.
+   * **Brand Impersonation:** Emulates standard Interac e-Transfer blue/gold layout and terminology.
+3. **Exploitation Phase (Credential Harvesting & Relay):**
+   * Link redirects to a fake financial portal displaying Canadian bank selection options (RBC, TD, Scotiabank, BMO, CIBC).
+   * Captures online banking credentials and debit card numbers.
+   * Leverages real-time reverse-proxy/relay framework to capture 2FA tokens or security challenge answers.
+
+---
+
+## 4. Remediation & Key Takeaways
+* **Detection Trigger:** Gmail filter successfully caught header anomalies (`info@--`).
+* **Defense Strategy:** Enforce SPF/DKIM/DMARC policies, raise user awareness on domain verification, and look out for generic non-official terminology ("Canadian Pay").
+
+Here is the updated log entry capturing your analysis of this phishing campaign and the VirusTotal report details:
+
+---
+
+### **Incident Analysis Log Entry**
+
+**Date:** August 1, 2026
+
+**Subject:** Suspicious Email Analysis – _Interac e-Transfer Pending Deposit Scam_
+
+**Target Indicator (IoC):** `hxxp://exdocat[.]org/4PdxiP42538KKEh269zrjgulotus30MEDAHOVXKYREXFJ524372BWZH85666T5`
+
+---
+
+#### **1. Email Vector & Context**
+
+- **Header / Sender:** `info@--`
+    
+- **Lure:** Fake Interac e-Transfer notification promising a pending CAD $1,975.75 deposit.
+    
+- **Initial Observation:** Identified as an obvious phishing/credential-harvesting scam targeting Canadian banking credentials.
+    
+
+---
+
+#### **2. Defanging & Handling**
+
+- **Defanged String:** `hxxp://exdocat[.]org/4PdxiP42538KKEh269zrjgulotus30MEDAHOVXKYREXFJ524372BWZH85666T5`
+    
+- **Action:** Extracted link via context menu, defanged protocol and domain separator, and submitted directly to VirusTotal without visiting in a local browser environment.
+    
+
+---
+
+#### **3. VirusTotal Scan & Threat Findings**
+
+- **Detection Score:** **2 / 92** (Majority of engines marked as Clean/Unrated due to fresh infrastructure and cloaking).
+    
+- **Serving IP:** `107.170.12.184`
+    
+- **Page Title Returned:** `Live News World RSS Feed - maltml.org`
+    
+- **Detections Flagged By:**
+    
+    - _alphaMountain.ai_ (Categorized as Malicious)
+        
+    - _Forcepoint ThreatSeeker_ (Categorized as Web/Email Spam)
+        
+
+---
+
+#### **4. Sandbox Evasion & Cloaking Tactics**
+
+- **Bot Redirection Trigger:** VirusTotal's automated crawlers running from Google Cloud Platform IPs triggered an IP-blacklist check:
+    
+    > `redirecting to /news?q=IP provider is blacklisted! GOOGLE-CLOUD-PLATFORM`
+    
+- **Decoy Payload:** When automated security scanners or data-center IPs access the URL, the server serves a benign RSS news aggregator page containing outbound links to legitimate media (`moxie.foxnews.com` / `foxnews.com`).
+    
+- **Tactical Purpose:**
+    
+    1. **Evasion:** Hides the actual phishing/login harvesting kit from automated analysis bots.
+        
+    2. **Heuristic Manipulation:** Boosts the domain's trust profile by linking heavily to high-reputation external sites.
+        
+    3. **Targeting:** Serves the real phishing payload selectively to residential target IPs.
