@@ -52,7 +52,18 @@ Demonstrating comfortable, transparent, and effective use of AI as an operationa
 
 [ ] Document SIEM log analysis labs (Splunk / Elastic)
 
+## 🎓 Certifications & Verified Certificates
 
-https://coursera.org/share/2a81a8600d33c4325ae93cb1fd510346
-https://coursera.org/share/ef99076c4cac00cd517d69621a8443a2
-https://coursera.org/share/355ee77a1eab1780f5b80e45c0debc3d
+## 🎓 Certifications & Verified Certificates
+
+* **Google Cybersecurity Professional Certificate** *(In Progress)*
+  - [x] **Course 1: Foundations of Cybersecurity** — [Verify Certificate](https://coursera.org/share/2a81a8600d33c4325ae93cb1fd510346)
+  - [x] **Course 2: Play It Safe: Manage Security Risks** — [Verify Certificate](https://coursera.org/share/ef99076c4cac00cd517d69621a8443a2)
+  - [ ] **Course 3: Networks and Network Security** — *(Current Focus)*
+  - [ ] **Course 4: Tools of the Trade: Linux and SQL**
+  - [ ] **Course 5: Assets, Threats, and Vulnerabilities**
+  - [ ] **Course 6: Sound the Alarm: Detection and Response**
+  - [ ] **Course 7: Automate Cybersecurity Tasks with Python**
+  - [ ] **Course 8: Put It to Work: Prepare for Cybersecurity Jobs**
+  - [x] **Accelerate Your Job Search with AI** — [Verify Certificate](https://coursera.org/share/355ee77a1eab1780f5b80e45c0debc3d)
+
