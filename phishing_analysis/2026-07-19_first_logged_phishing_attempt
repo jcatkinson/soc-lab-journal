@@ -1,0 +1,35 @@
+# Incident Report: Phishing Attempt
+**Date:** 2026-07-19
+
+### Evidence
+![Phishing Email Screenshot|600](Assets/20260719_phishingattempt_capture1_cloudfranc.jpg)
+![Phishing Email Screenshot|600](Assets/20260719_phishingattempt_capture2_cloudfranc.jpg)
+*Ref: See full header analysis in appendix.*
+
+### **1. Threat Indicators**
+
+- **Sender Display Name:** Google Support Team
+    
+- **Return Address:** `notification@cablefranc.info`
+    
+- **Target Domain:** `cablefranc.info`
+    
+- **Identified Phishing Type:** Credential Harvesting (Google Cloud Storage scam)
+    
+
+### **2. Technical "Tells" (Defensive Analysis)**
+
+- **Template Mismatch:** Body contained `%email%` variable (failed automated mass-blast).
+    
+- **URL Discrepancy:** Hovered link (`https://cablefranc.info`) did not match expected Google domain.
+    
+- **VirusTotal Consensus:** Flagged as `Malicious/Phishing` by 15/90 engines.
+    
+
+### **3. Reflective Analysis (Learning)**
+
+- **Initial Observation:** Triggered by the unexpected notification regarding "storage reactivation."
+    
+- **Verification:** Confirmed malicious intent via cross-referencing sender domain and verifying destination URL safety (via VirusTotal) before interacting.
+    
+- **Course Alignment:** Reinforces threat detection fundamentals (E-mail/Threat Intelligence modules).
