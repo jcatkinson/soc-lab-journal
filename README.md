@@ -51,3 +51,8 @@ Demonstrating comfortable, transparent, and effective use of AI as an operationa
 [ ] Implement custom YARA detection rules for observed phishing templates
 
 [ ] Document SIEM log analysis labs (Splunk / Elastic)
+
+
+https://coursera.org/share/2a81a8600d33c4325ae93cb1fd510346
+https://coursera.org/share/ef99076c4cac00cd517d69621a8443a2
+https://coursera.org/share/355ee77a1eab1780f5b80e45c0debc3d
