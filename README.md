@@ -1,8 +1,8 @@
 # SOC Lab & Threat Analysis Journal
 
-Welcome to my security operations journal. This repository serves as a living record of my practical learning journey, home-lab investigations, coursework milestones, and real-world threat analysis. 
+Welcome to my security operations journal. This repository serves as a living record of my practical learning journey, home-lab investigations, coursework milestones, and real-world threat analysis[...]
 
-Rather than relying purely on theoretical concepts, this journal documents hands-on triage, IoC extraction, and threat intelligence analysis executed against live threat vectors and simulated lab environments.
+Rather than relying purely on theoretical concepts, this journal documents hands-on triage, IoC extraction, and threat intelligence analysis executed against live threat vectors and simulated lab e[...]
 
 ---
 
@@ -28,7 +28,8 @@ soc-lab-journal/
 ├── detection_engineering/     <-- [Planned] YARA rules, Sigma rules, & SIEM queries
 └── course_milestones/         <-- [Planned] Lab write-ups & practical exercises
 
-Note on Growth: Log entries are ordered chronologically to demonstrate the evolution of my investigative methodology—moving from basic observation toward advanced telemetry parsing and evasion analysis.
+Note on Growth: Log entries are ordered chronologically to demonstrate the evolution of my investigative methodology—moving from basic observation toward advanced telemetry parsing and evasion a[...]
+```
 
 🤖 AI-Assisted Triage & Workflow Integration
 To optimize operational efficiency and log standardization, this repository incorporates collaborative AI tooling (Gemini LLM & Agentic workflows).
