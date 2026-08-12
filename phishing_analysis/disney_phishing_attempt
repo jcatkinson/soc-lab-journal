@@ -1,0 +1,52 @@
+
+**Evidence**
+![[20260812_phishingattempt_capture1_disney.jpg]]
+
+![[20260812_phishingattempt_capture2_disney.jpg]]
+
+# Threat Analysis: Disney+ Subscription / Payment Verification Phishing Lure
+
+## 1. Incident Overview
+
+* **Discovery Date:** 2026-08-12
+* **Vector:** Email (Gmail Spam Catch)
+* **Subject Line:** `Action Needed – Please verify your payment information.`
+* **Primary Objective:** Credential harvesting / Credit Card & Financial Account Takeover (ATO)
+
+---
+
+## 2. Technical Indicators (IoCs)
+
+| Artifact Category | Value / Detail | Notes |
+| --- | --- | --- |
+| **Sender Name Header** | `Disney+` | Display name spoofing |
+| **Actual Sender Address** | `michelleperez@mindrivergroup.com` | Unrelated compromised/freemail domain; complete SPF/DKIM alignment failure |
+| **Recipient (TO)** | `michelleperez` | Mass-distribution mailing setup |
+| **Recipient (BCC)** | `jason.c.atkinson` | Target address hidden in BCC field to evade basic header filters |
+| **Lure Urgency** | `Account On Hold` | Fake loss of service threat |
+| **CTA Target Link** | `[Update Payment Information]` | Phishing link targeting payment card data |
+
+---
+
+## 3. Threat Mechanism & Vectors
+
+1. **Initial Access Attempt:** Low-effort email blast utilizing display name spoofing (`Disney+`) paired with an completely unrelated sender domain (`mindrivergroup.com`).
+2. **Social Engineering Tactics:**
+* **Brand Impersonation:** Exploits familiar, widespread consumer subscription branding (Disney+).
+* **Fear of Disruption:** Asserts that the account is "temporarily placed on hold" due to required payment review.
+* **Mass Delivery via BCC:** The target address is hidden in the BCC field while the `TO` field mirrors the compromised sender account, indicating automated bulk-mailing scripts.
+
+
+3. **Exploitation Phase (Credential & Card Harvesting):**
+* Directs targets to a malicious landing page mimicking the official Disney+ payment update portal.
+* Prompts targets to enter account login credentials (email/password) followed by full credit card details (PAN, Expiration, CVV, Billing Address).
+
+
+
+---
+
+## 4. Remediation & Key Takeaways
+
+* **Detection Trigger:** Google Spam filter flagged the message immediately based on negative domain reputation and historical similarity to known phishing templates.
+* **Defense Analysis:** Total absence of sender authentication alignment (claimed brand vs. actual domain `mindrivergroup.com`). The use of BCC distribution is a classic indicator of spray-and-pray spam distribution.
+* **Action:** Documented IoCs, flagged header anomalies, and left email safely isolated within spam quarantine for deletion.
